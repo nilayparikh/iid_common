@@ -133,13 +133,13 @@ export function AppFooter({
         {(license || dataCredit || lastUpdatedData || lastUpdatedWeb) && (
           <div style={styles.rightBottom}>
             {license && (
-              <span style={styles.creditItem}>
+              <span style={styles.licenseItem}>
                 {licenseUrl ? (
                   <a
                     href={licenseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={styles.creditLink}
+                    style={styles.licenseLink}
                   >
                     {license}
                   </a>
@@ -190,18 +190,19 @@ const styles = {
   },
   grid: {
     display: "grid",
-    gridTemplateColumns: "1fr auto 1fr",
+    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
     gridTemplateRows: "auto auto",
     alignItems: "center",
-    gap: "0.25rem 1rem",
-    padding: "0.6rem 1rem",
+    gap: "0.35rem clamp(0.75rem, 1.5vw, 1rem)",
+    padding: "0.75rem clamp(0.9rem, 1.8vw, 1.25rem)",
   },
   left: {
     display: "flex",
     flexDirection: "column",
-    gap: "0.25rem",
+    gap: "0.3rem",
     gridColumn: 1,
     gridRow: "1 / 3",
+    minWidth: 0,
   },
   center: {
     display: "flex",
@@ -214,7 +215,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end",
-    gap: "0.25rem",
+    gap: "0.35rem",
     gridColumn: 3,
     gridRow: 1,
   },
@@ -222,25 +223,26 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end",
-    gap: "1rem",
+    gap: "0.7rem 1rem",
     gridColumn: 3,
     gridRow: 2,
     flexWrap: "wrap",
   },
   copyright: {
-    fontSize: "0.625rem",
+    fontSize: "clamp(0.68rem, 0.15vw + 0.64rem, 0.78rem)",
     color: "#64748B",
     whiteSpace: "nowrap",
   },
   links: {
     display: "flex",
-    gap: "1rem",
+    gap: "0.9rem",
     alignItems: "center",
     margin: 0,
     padding: 0,
+    flexWrap: "wrap",
   },
   link: {
-    fontSize: "0.625rem",
+    fontSize: "clamp(0.68rem, 0.15vw + 0.64rem, 0.78rem)",
     color: "#64748B",
     textDecoration: "none",
   },
@@ -248,19 +250,38 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: 28,
-    height: 28,
-    borderRadius: "6px",
+    width: "2rem",
+    height: "2rem",
+    borderRadius: "0.45rem",
     color: "#64748B",
     textDecoration: "none",
   },
   creditItem: {
-    fontSize: "0.575rem",
+    fontSize: "clamp(0.62rem, 0.14vw + 0.58rem, 0.72rem)",
     color: "#475569",
+    whiteSpace: "nowrap",
+  },
+  licenseItem: {
+    display: "inline-flex",
+    alignItems: "center",
     whiteSpace: "nowrap",
   },
   creditLink: {
     color: "#64748B",
     textDecoration: "none",
+  },
+  licenseLink: {
+    display: "inline-flex",
+    alignItems: "center",
+    padding: "0.28rem 0.6rem",
+    borderRadius: "999px",
+    fontSize: "clamp(0.66rem, 0.16vw + 0.62rem, 0.76rem)",
+    fontWeight: 700,
+    letterSpacing: "0.04em",
+    color: "#0B0B0F",
+    background:
+      "linear-gradient(135deg, #00F5FF 0%, #2932FF 55%, #A838FF 100%)",
+    textDecoration: "none",
+    boxShadow: "0 0 18px rgba(41,50,255,0.28)",
   },
 };

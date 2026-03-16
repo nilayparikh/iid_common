@@ -24,7 +24,8 @@ export function AppLayout({
   return (
     <div
       style={{
-        height: "100vh",
+        minHeight: "100dvh",
+        height: "100dvh",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",

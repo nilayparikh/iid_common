@@ -48,8 +48,8 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: "0 1rem",
-    height: "44px",
+    padding: "0 clamp(0.9rem, 1.4vw, 1.25rem)",
+    minHeight: "clamp(3rem, 4vw, 3.6rem)",
     borderBottom: "1px solid rgba(255,255,255,0.05)",
     background: "rgba(18,18,26,0.8)",
     backdropFilter: "blur(12px)",
@@ -60,7 +60,7 @@ const styles = {
   left: {
     display: "flex",
     alignItems: "center",
-    gap: "1rem",
+    gap: "clamp(0.65rem, 1.4vw, 1rem)",
     flexShrink: 0,
   },
   homeLink: {
@@ -72,26 +72,26 @@ const styles = {
   },
   separator: {
     width: "1px",
-    height: "16px",
+    height: "1rem",
     background: "rgba(255,255,255,0.1)",
   },
   appName: {
     fontFamily: "'Outfit', 'Segoe UI', Roboto, Arial, sans-serif",
     fontWeight: 300,
-    fontSize: "1.18rem",
+    fontSize: "clamp(1rem, 0.35vw + 0.95rem, 1.22rem)",
     color: "#94A3B8",
     letterSpacing: "0.04em",
   },
   nav: {
     display: "flex",
     alignItems: "center",
-    gap: "2px",
+    gap: "0.18rem",
     overflowX: "auto",
   },
   actions: {
     display: "flex",
     alignItems: "center",
-    gap: "0.75rem",
+    gap: "clamp(0.5rem, 1vw, 0.75rem)",
     flexShrink: 0,
   },
 };
